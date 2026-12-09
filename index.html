@@ -1,0 +1,1827 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>數學繽紛嘉年華：公因數與公倍數大挑戰</title>
+  <style>
+    :root {
+      --bg: #fdfaf5;
+      --surface: #ffffff;
+      --surface-soft: #fff7ed;
+      --border: #eadbc8;
+      --ink: #292524;
+      --muted: #6b5e53;
+      --brand: #e11d48;
+      --brand-hover: #be123c;
+      --brand-ink: #ffffff;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #f3e8ff;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 14px rgba(41, 37, 36, 0.07), 0 1px 3px rgba(41, 37, 36, 0.05);
+      --shadow-lg: 0 12px 28px rgba(41, 37, 36, 0.12);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: "PingFang HK", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.08) 0%, transparent 25%),
+        radial-gradient(circle at 88% 15%, rgba(225, 29, 72, 0.07) 0%, transparent 25%),
+        radial-gradient(circle at 50% 90%, rgba(2, 132, 199, 0.07) 0%, transparent 30%);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* Carnival Top Awning Strip */
+    .awning {
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        #e11d48 0px,
+        #e11d48 28px,
+        #ffffff 28px,
+        #ffffff 56px,
+        #f59e0b 56px,
+        #f59e0b 84px,
+        #ffffff 84px,
+        #ffffff 112px
+      );
+      border-bottom: 2px solid #eadbc8;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(41, 37, 36, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e11d48, #f59e0b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(225, 29, 72, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Star Counter Pill (Single requested star counter) */
+    .star-wallet {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      background: var(--gold-soft);
+      border: 2px solid #fcd34d;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.15);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .star-wallet.pulse {
+      transform: scale(1.1);
+    }
+
+    .star-wallet-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .star-wallet-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .star-wallet-count {
+      font-size: 20px;
+      font-weight: 900;
+      color: #b45309;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      max-width: 1180px;
+      margin: var(--space-4) auto 0;
+      padding: 0 var(--space-6);
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab:hover {
+      border-color: #d6c3ad;
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .nav-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .nav-tab.active {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-6);
+    }
+
+    /* Concept Quick-Scaffolding Banner */
+    .concept-helper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4) var(--space-6);
+      margin-bottom: var(--space-6);
+      box-shadow: var(--shadow);
+    }
+
+    .concept-helper-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .concept-helper-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+    }
+
+    .concept-toggle-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    .concept-grid.hidden {
+      display: none;
+    }
+
+    .concept-card {
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .concept-card.factor {
+      background: #fff1f2;
+      border-color: #fecdd3;
+    }
+
+    .concept-card.multiple {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    .concept-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .concept-card.factor .concept-badge {
+      background: #ffe4e6;
+      color: #be123c;
+    }
+
+    .concept-card.multiple .concept-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .concept-card h4 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+
+    .concept-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Booth Layout */
+    .booth-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .booth-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Booth Map List (Left Column) */
+    .booth-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .booth-item {
+      text-align: left;
+      font: inherit;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      box-shadow: var(--shadow);
+    }
+
+    .booth-item:hover {
+      border-color: #d6c3ad;
+      transform: translateY(-2px);
+    }
+
+    .booth-item:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .booth-item.active {
+      border-color: var(--brand);
+      background: #fff1f2;
+    }
+
+    .booth-emoji {
+      font-size: 28px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .booth-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .booth-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      display: block;
+    }
+
+    .booth-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 2px 0 6px;
+      color: var(--ink);
+    }
+
+    .booth-stars {
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+
+    /* Active Booth Workspace (Right Column) */
+    .booth-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow);
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: var(--space-6);
+    }
+
+    .stage-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .stage-emoji {
+      font-size: 34px;
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .stage-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Story Box */
+    .story-box {
+      background: var(--surface-soft);
+      border: 2px dashed #f59e0b;
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-6);
+      margin-bottom: var(--space-6);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .story-box strong {
+      color: #b45309;
+      background: #fef3c7;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* Step Sections */
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-6);
+      margin-bottom: var(--space-4);
+      background: var(--surface);
+      transition: all 0.2s ease;
+    }
+
+    .step-card.locked {
+      opacity: 0.55;
+      background: #f5f5f4;
+      pointer-events: none;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .step-reward {
+      font-size: 13px;
+      font-weight: 700;
+      color: #b45309;
+      background: var(--gold-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Concept Choice Buttons */
+    .concept-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-3);
+    }
+
+    .choice-btn {
+      font: inherit;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .choice-btn .choice-main {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .choice-btn .choice-desc {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .choice-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #14532d;
+    }
+
+    .choice-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #7f1d1d;
+    }
+
+    /* Interactive Number Chips / Inputs */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: var(--space-3) 0;
+    }
+
+    .num-chip {
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      min-width: 52px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num-chip:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .num-chip.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      margin: var(--space-3) 0;
+    }
+
+    .field-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .field-group label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .num-input {
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      width: 78px;
+      padding: 6px 10px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: var(--space-3);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.success {
+      background: var(--success-soft);
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.error {
+      background: var(--danger-soft);
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+    }
+
+    /* Concept Sorting Express Arena (Tab 2) */
+    .arena-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow);
+    }
+
+    .arena-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: var(--space-6);
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .q-card.solved {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .q-num {
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--purple-soft);
+      color: var(--purple);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      margin: 8px 0 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .q-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .q-opt-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .q-opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .q-opt-btn.correct {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .q-opt-btn.wrong {
+      background: var(--danger-soft);
+      color: #991b1b;
+      border-color: var(--danger);
+    }
+
+    /* Teacher Notes Drawer/Section (Tab 3) */
+    .teacher-table-wrap {
+      overflow-x: auto;
+    }
+
+    .teacher-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .teacher-table th,
+    .teacher-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .teacher-table th {
+      background: var(--surface-soft);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .teacher-table tr:hover td {
+      background: #fffbeb;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="awning" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">🎪</div>
+        <div>
+          <h1 class="brand-title">數學繽紛嘉年華</h1>
+          <p class="brand-subtitle">小四數學互動挑戰：分辨公因數、最大公因數 (H.C.F.)、公倍數及最小公倍數 (L.C.M.)</p>
+        </div>
+      </div>
+
+      <!-- Single Star Counter as requested -->
+      <div class="star-wallet" id="starWallet" aria-live="polite">
+        <span class="star-wallet-icon" aria-hidden="true">⭐</span>
+        <span class="star-wallet-label">已儲星星</span>
+        <span class="star-wallet-count" id="totalStarsText">0</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="嘉年華活動分頁">
+    <button type="button" class="nav-tab active" data-tab="booths">
+      <span>🎡</span> 四大嘉年華攤位任務
+    </button>
+    <button type="button" class="nav-tab" data-tab="concept-arena">
+      <span>🧠</span> 概念極速判斷擂台（自主分辨練習）
+    </button>
+    <button type="button" class="nav-tab" data-tab="teacher-guide">
+      <span>💡</span> 學生學習重點
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- Collapsible Concept Scaffolding Cheat Sheet -->
+    <section class="concept-helper" aria-label="審題關鍵字錦囊">
+      <div class="concept-helper-header" id="toggleConceptHelper">
+        <h2 class="concept-helper-title">
+          <span>🔍</span> 嘉年華小幫手審題錦囊：如何自己判斷用哪種概念？
+        </h2>
+        <button type="button" class="concept-toggle-btn" id="conceptToggleBtn">收起錦囊 ▲</button>
+      </div>
+      <div class="concept-grid" id="conceptGrid">
+        <div class="concept-card factor">
+          <span class="concept-badge">分拆・平分（數目變小或受限）</span>
+          <h4>公因數 (Common Factors)</h4>
+          <p>關鍵字：<strong>平均分裝、剛好分完、剪成小段</strong>。<br>問法：「可以分成幾袋？」（列出<strong>所有可能</strong>的方法）</p>
+        </div>
+        <div class="concept-card factor">
+          <span class="concept-badge">分拆・極限最多（只有一個答案）</span>
+          <h4>最大公因數 (H.C.F.)</h4>
+          <p>關鍵字：<strong>平均分裝、剛好分完</strong>＋<strong>最多</strong>。<br>問法：「<strong>最多</strong>可以分裝成多少個福袋？」</p>
+        </div>
+        <div class="concept-card multiple">
+          <span class="concept-badge">重複・累積（數目不斷延伸變大）</span>
+          <h4>公倍數 (Common Multiples)</h4>
+          <p>關鍵字：<strong>每幾秒一次、同時閃亮、重複出現</strong>。<br>問法：「在 1 分鐘內，哪幾秒會<strong>同時閃亮</strong>？」（不止一個答案）</p>
+        </div>
+        <div class="concept-card multiple">
+          <span class="concept-badge">重複・極限最快（只有一個答案）</span>
+          <h4>最小公倍數 (L.C.M.)</h4>
+          <p>關鍵字：<strong>每幾分鐘一班、再次同時開出</strong>＋<strong>最快／最少</strong>。<br>問法：「<strong>最快</strong>要隔多少分鐘才會再次同時開出？」</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: Four Carnival Booths -->
+    <section id="panel-booths" class="view-panel active">
+      <div class="booth-layout">
+        <!-- Left Booth Selector -->
+        <div class="booth-list" id="boothList" role="tablist" aria-label="選擇嘉年華攤位">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Right Active Booth Stage -->
+        <div class="booth-stage" id="boothStage">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Self-Concept Judgment Arena -->
+    <section id="panel-concept-arena" class="view-panel">
+      <div class="arena-card">
+        <div class="arena-header">
+          <div>
+            <h2 style="margin:0; font-size:20px; font-weight:800;">🧠 概念極速判斷擂台：請同學自己判斷應用哪種概念！</h2>
+            <p style="margin:4px 0 0; font-size:14px; color:var(--muted);">
+              不用計算數值！請先仔細閱讀嘉年華情境，找出「平分/切割」或「重複/累積」與「所有可能/最多/最快」的線索，自行判斷應使用哪一個數學概念。每答對一題可獲 ⭐！
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="resetArenaBtn">🔄 重新挑戰擂台</button>
+        </div>
+
+        <div class="question-grid" id="arenaGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Student Review Guide -->
+    <section id="panel-teacher-guide" class="view-panel">
+      <div class="arena-card">
+        <div class="arena-header">
+          <div>
+            <h2 style="margin:0; font-size:20px; font-weight:800;">💡 學生學習重點（溫習錦囊）</h2>
+            <p style="margin:4px 0 0; font-size:14px; color:var(--muted);">
+              為大家整理好公因數與公倍數的 4 大解題秘訣，簡潔易記，方便隨時溫習！
+            </p>
+          </div>
+        </div>
+
+        <div class="teacher-table-wrap">
+          <table class="teacher-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">溫習主題</th>
+                <th style="width: 43%;">核心解題秘訣（簡明記憶法）</th>
+                <th style="width: 35%;">易錯陷阱提醒（Watch Out ⚠️）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 睇情境（因數 vs 倍數）</strong></td>
+                <td>
+                  • <strong>因數</strong>（數目變小）：平分、分裝、剪開、剛好分完。<br>
+                  • <strong>倍數</strong>（數目變大）：同時出現、再次相遇、每幾分鐘一次。
+                </td>
+                <td>
+                  ⚠️ <strong>不要一看到「最多」就當倍數！</strong>先看題目是「分拆（因數）」還是「累積（倍數）」。
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. 睇答案數量（公因/公倍 vs H.C.F./L.C.M.）</strong></td>
+                <td>
+                  • <strong>公因數／公倍數</strong>：問「有哪些可能分法／時刻？」➡️ <strong>答案有多個</strong>。<br>
+                  • <strong>H.C.F.／L.C.M.</strong>：問「最多幾袋？」／「最快幾時？」➡️ <strong>答案只有 1 個</strong>。
+                </td>
+                <td>
+                  ⚠️ 最小公因數永遠是 1；公倍數無限大，所以只有「最大公因數」和「最小公倍數」。
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. 數值大小感自檢</strong></td>
+                <td>
+                  • <strong>因數答案</strong> ≤ 原本題目的數值。<br>
+                  • <strong>倍數答案</strong> ≥ 原本題目的數值。
+                </td>
+                <td>
+                  ⚠️ 算完後做檢查：因數絕不會大過原數；倍數絕不會小過原數！
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4. 小心兩步計算與單位</strong></td>
+                <td>
+                  • <strong>求數量</strong>：算完最大袋數後，記得算「每袋有幾件」。<br>
+                  • <strong>求時間</strong>：算完 L.C.M. 分鐘後，記得加回「開出時間」（例如：10:00 + 24 分 = 10:24）。
+                </td>
+                <td>
+                  ⚠️ 答題上記得寫清楚單位（個、支、包、分鐘、時分），別把「袋數」和「每袋數量」調轉！
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Concept Options Dictionary
+    const CONCEPTS = [
+      { id: 'cf', label: '公因數 (Common Factors)', desc: '平分剛好分完・找出所有可能分法' },
+      { id: 'hcf', label: '最大公因數 (H.C.F.)', desc: '平分剛好分完・找出「最多」分幾份' },
+      { id: 'cm', label: '公倍數 (Common Multiples)', desc: '週期重複出現・找出多個同時發生的時刻' },
+      { id: 'lcm', label: '最小公倍數 (L.C.M.)', desc: '週期重複出現・找出「最快/最少」再次相遇' }
+    ];
+
+    // Four Carnival Booths Data (Strictly based on the Math Panel design)
+    const BOOTHS = [
+      {
+        id: 'booth-1',
+        name: '攤位一：福袋禮物組',
+        emoji: '🎁',
+        subtitle: '幫禮物攤位平均分裝小熊公仔和氣球',
+        storyHtml: '攤位有 <strong>24 個小熊公仔</strong> 和 <strong>36 個氣球</strong>。小幫手要把這兩種禮物<strong>平均分裝</strong>到若干個福袋裏，每個福袋的小熊數量要一樣，氣球數量也要一樣，而且<strong>剛好分完沒有剩餘</strong>。請問<strong>可以分成幾個福袋</strong>？（列出所有可能的方法）',
+        correctConcept: 'cf',
+        conceptExplain: '做得好！題目要把 24 和 36「平均分裝」且「剛好分完」，而且問「可以分成幾個福袋（所有可能的方法）」，所以應該運用「公因數」！',
+        conceptHint: '再想一想：題目要把禮物「平均分裝、剛好分完」（數目變小），而且問「所有可能的方法」而非只問最多，應該選哪一個？',
+        calcType: 'chips',
+        calcPrompt: '請點選所有可以把 24 個小熊和 36 個氣球剛好平均分完的福袋數目（24 和 36 的所有公因數）：',
+        chipOptions: [1, 2, 3, 4, 5, 6, 8, 9, 12, 18, 24],
+        correctChips: [1, 2, 3, 4, 6, 12],
+        calcSuccessMsg: '🎉 完全正確！24 的因數有 1, 2, 3, 4, 6, 8, 12, 24；36 的因數有 1, 2, 3, 4, 6, 9, 12, 18, 36。它們的公因數是 1, 2, 3, 4, 6, 12，所以共有 6 種分裝福袋的方法！獲得 2 顆星星 ⭐⭐！',
+        calcErrorMsg: '還差一點點！請檢查有沒有漏選或多選：每個選中的袋數都必須同時整除 24 和 36 喔！'
+      },
+      {
+        id: 'booth-2',
+        name: '攤位二：超級大獎福袋',
+        emoji: '🍭',
+        subtitle: '分裝波棒糖與貼紙，令最多小朋友受惠',
+        storyHtml: '承接攤位一，如果要將 <strong>18 支波棒糖</strong> 和 <strong>27 包貼紙</strong> <strong>平均分裝</strong>成福袋（<strong>剛好分完</strong>），而且想令最多小朋友受惠，<strong>最多可以分裝成多少個福袋</strong>？每個福袋裏分別有幾支波棒糖和幾包貼紙？',
+        correctConcept: 'hcf',
+        conceptExplain: '太棒了！題目要把 18 和 27「平均分裝、剛好分完」，並問「最多可以分裝成多少個福袋」，所以要用「最大公因數 (H.C.F.)」！',
+        conceptHint: '提示：先把禮物「平均分裝」（因數），題目特別問「最多可以分裝成多少個福袋」，應該用哪種概念？',
+        calcType: 'two-step-hcf',
+        step2Prompt: '第 1 小題：最多可以分裝成多少個福袋？（18 和 27 的最大公因數 H.C.F.）',
+        step2Answer: 9,
+        step2Unit: '個福袋',
+        step3Prompt: '第 2 小題：分成 9 個福袋後，每個福袋裏分別有幾支波棒糖和幾包貼紙？',
+        step3AnswerA: 2,
+        step3AnswerB: 3,
+        calcSuccessMsg2: '⭐ 答對了！18 和 27 的最大公因數 (H.C.F.) 是 9，最多可分裝成 9 個福袋！',
+        calcSuccessMsg3: '⭐ 完全正確！18 ÷ 9 = 2（支波棒糖），27 ÷ 9 = 3（包貼紙）！小心別把袋數和每袋數量調轉喔！'
+      },
+      {
+        id: 'booth-3',
+        name: '攤位三：閃亮燈飾騷',
+        emoji: '🎡',
+        subtitle: '觀察摩天輪紅藍燈同時閃亮的秒數',
+        storyHtml: '摩天輪的紅燈每 <strong>4 秒</strong> 閃一次，藍燈每 <strong>6 秒</strong> 閃一次。兩盞燈在 0 秒時同時閃亮，在 <strong>1 分鐘（60 秒）內</strong>，它們會在第幾秒<strong>同時閃亮</strong>？（請找出<strong>首 3 個同時閃亮的秒數</strong>）',
+        correctConcept: 'cm',
+        conceptExplain: '判斷準確！紅燈每 4 秒閃一次、藍燈每 6 秒閃一次，秒數不斷「重複累積」，而且題目要求找出「首 3 個同時閃亮的秒數」（不止一個答案），所以是「公倍數」！',
+        conceptHint: '提示：燈飾每隔幾秒閃一次是「重複累積」（倍數），而且題目要找出「首 3 個同時閃亮的秒數」，應該選哪一個？',
+        calcType: 'chips',
+        calcPrompt: '請在以下秒數中，點選 4 和 6 的首 3 個公倍數（即首 3 次紅藍燈同時閃亮的秒數）：',
+        chipOptions: [2, 4, 6, 8, 12, 16, 18, 20, 24, 30, 36, 48],
+        correctChips: [12, 24, 36],
+        calcSuccessMsg: '🎉 太厲害了！4 和 6 的最小公倍數是 12，所以首 3 個公倍數是第 12 秒、第 24 秒和第 36 秒！獲得 2 顆星星 ⭐⭐！',
+        calcErrorMsg: '請再檢查一下：請只選出「首 3 個」能同時被 4 和 6 整除的秒數（共 3 個數）！'
+      },
+      {
+        id: 'booth-4',
+        name: '攤位四：巡遊小火車',
+        emoji: '🚂',
+        subtitle: '計算紅綠兩線小火車再次同時開出的時間',
+        storyHtml: '嘉年華的紅線小火車每 <strong>8 分鐘</strong> 一班，綠線小火車每 <strong>12 分鐘</strong> 一班。兩列火車在 <strong>上午 10:00</strong> 同時由總站開出，請問它們<strong>最快要隔多少分鐘</strong>才會再次同時由總站開出？那時是幾點幾分？',
+        correctConcept: 'lcm',
+        conceptExplain: '非常清晰！班次每 8 分鐘和 12 分鐘重複開出（倍數），而且問「最快要隔多少分鐘」再次同時開出，所以要用「最小公倍數 (L.C.M.)」！',
+        conceptHint: '提示：火車每隔幾分鐘開出是「重複累積」（倍數），題目問「最快要隔多少分鐘」再次同時開出，應該用哪種概念？',
+        calcType: 'two-step-lcm',
+        step2Prompt: '第 1 小題：兩列小火車最快要隔多少分鐘才會再次同時由總站開出？（8 和 12 的 L.C.M.）',
+        step2Answer: 24,
+        step2Unit: '分鐘',
+        step3Prompt: '第 2 小題：兩列火車在上午 10:00 同時開出，下次同時開出是上午幾點幾分？',
+        step3Hour: 10,
+        step3Min: 24,
+        calcSuccessMsg2: '⭐ 答對了！8 和 12 的最小公倍數 (L.C.M.) 是 24，最快要隔 24 分鐘！',
+        calcSuccessMsg3: '⭐ 完全正確！上午 10:00 加上 24 分鐘，就是上午 10:24！你沒有忘記做第二步時間轉換，非常細心！'
+      },
+      {
+        id: 'booth-5',
+        name: '攤位五：三個數進階挑戰',
+        emoji: '🏆',
+        subtitle: '高階挑戰：求三個數的 H.C.F. 與 L.C.M.！',
+        storyHtml: '<strong>【進階任務一】</strong>嘉年華禮品庫有 <strong>12 盒朱古力</strong>、<strong>18 盒曲奇餅</strong> 和 <strong>30 包果仁</strong>。小幫手想將它們<strong>平均分裝</strong>成豪華福袋（剛好分完），<strong>最多可以分裝成多少個福袋</strong>？<br><br><strong>【進階任務二】</strong>舞台有三色特效燈：紅燈每 <strong>4 秒</strong>、藍燈每 <strong>6 秒</strong>、黃燈每 <strong>8 秒</strong> 閃亮一次。三燈同時閃亮後，<strong>最快要隔多少秒</strong>才會再次三燈同時閃亮？',
+        correctConcept: 'hcf',
+        conceptExplain: '太厲害了！任務一求 12、18 和 30 平均分裝的最多袋數是「三個數的最大公因數 (H.C.F.)」；任務二求 4、6 和 8 最快同時閃亮秒數是「三個數的最小公倍數 (L.C.M.)」！',
+        conceptHint: '提示：任務一要把 3 種禮物平均分裝求最多（H.C.F.）；任務二求 3 盞燈最快同時閃亮（L.C.M.）！',
+        calcType: 'three-num-advanced',
+        step2Prompt: '第 1 小題：12、18 和 30 盒禮物，最多可以分裝成多少個豪華福袋？（求 12, 18, 30 的 H.C.F.）',
+        step2Answer: 6,
+        step2Unit: '個福袋',
+        step3Prompt: '第 2 小題：紅燈 (4s)、藍燈 (6s) 及黃燈 (8s)，最快要隔多少秒才會再次同時閃亮？（求 4, 6, 8 的 L.C.M.）',
+        step3Answer: 24,
+        step3Unit: '秒',
+        calcSuccessMsg2: '⭐ 答對了！12, 18, 30 的最大公因數 (H.C.F.) 是 6！',
+        calcSuccessMsg3: '⭐ 完全正確！4, 6, 8 的最小公倍數 (L.C.M.) 是 24 秒！恭喜你通關三個數進階挑戰！'
+      }
+    ];
+
+    // Self-Judgment Concept Arena Questions (Extra autonomous judgment practice requested by user)
+    const ARENA_QUESTIONS = [
+      {
+        id: 'aq-1',
+        title: '情境題 1：嘉年華彩帶剪裁',
+        text: '美工組有兩條分別長 32 cm 和 40 cm 的彩帶，想把它們剪成長度相同的小段來佈置攤位，而且剛好剪完沒有剩餘。每小段彩帶最長可以是多少 cm？',
+        correct: 'hcf',
+        explain: '「剪成小段、剛好剪完」代表平分切割（因數），問「最長可以是多少 cm」代表求極限最大值，所以用「最大公因數 (H.C.F.)」！'
+      },
+      {
+        id: 'aq-2',
+        title: '情境題 2：小丑派氣球與貼紙',
+        text: '嘉年華入口處，紅衣小丑每 6 分鐘表演一次噴火，藍衣小丑每 9 分鐘表演一次拋球。兩人在下午 2:00 同時開始表演，最快在幾分鐘後會再次同時開始表演？',
+        correct: 'lcm',
+        explain: '「每 6 分鐘、每 9 分鐘重複表演」代表時間累積（倍數），問「最快在幾分鐘後再次同時表演」，所以用「最小公倍數 (L.C.M.)」！'
+      },
+      {
+        id: 'aq-3',
+        title: '情境題 3：攤位遊戲獎品分盤',
+        text: '攤位有 16 個公仔鎖匙扣和 24 塊徽章，老師想把它們平均放到若干個托盤上展示，每盤的鎖匙扣數量相同、徽章數量也相同，且沒有剩餘。共有哪幾種不同的托盤數量分法？',
+        correct: 'cf',
+        explain: '「平均放到托盤、沒有剩餘」是因數，問「共有哪幾種不同的分法」（列出所有可能），所以用「公因數」！'
+      },
+      {
+        id: 'aq-4',
+        title: '情境題 4：嘉年華音樂噴泉',
+        text: '音樂噴泉的 A 水柱每 3 秒噴射一次，B 水柱每 5 秒噴射一次。兩條水柱在開始時同時噴射，在首 50 秒內，它們會在哪幾秒同時噴射？',
+        correct: 'cm',
+        explain: '「每 3 秒、每 5 秒重複噴射」是倍數，問「在首 50 秒內會在哪幾秒同時噴射」（找出多個共同時刻），所以用「公倍數」！'
+      },
+      {
+        id: 'aq-5',
+        title: '情境題 5：拼砌嘉年華正方形海報',
+        text: '小幫手有許多長 15 cm、闊 10 cm 的長方形嘉年華宣傳卡，想將它們同一方向拼砌成一個實心正方形展板。拼出的正方形邊長最少是多少 cm？',
+        correct: 'lcm',
+        explain: '小心陷阱！雖然題目有「最少」兩個字，但將小長方形「拼砌成大正方形」是不斷重複延伸變大，所以是「最小公倍數 (L.C.M.)」！'
+      },
+      {
+        id: 'aq-6',
+        title: '情境題 6：合唱團嘉年華分組',
+        text: '學校有 28 名四年級學生和 35 名五年級學生參加嘉年華大巡遊，老師想把他們混合平均分成若干小隊，每隊的四年級人數相同，五年級人數也相同。最多可以分成多少小隊？',
+        correct: 'hcf',
+        explain: '將學生「平均分成小隊」人數受限（因數），問「最多可以分成多少小隊」，所以用「最大公因數 (H.C.F.)」！'
+      },
+      {
+        id: 'aq-7',
+        title: '情境題 7（進階）：三車再次同發',
+        text: '嘉年華接駁車紅巴每 10 分鐘一班，綠巴每 15 分鐘一班，黃巴每 20 分鐘一班。三班車在 8:00 同時由總站開出，最快幾分鐘後會再次同時開出？',
+        correct: 'lcm',
+        explain: '「每 10、15、20 分鐘重複開出」是倍數，問「最快幾分鐘後再次同時開出」，所以是三個數的「最小公倍數 (L.C.M.)」！'
+      },
+      {
+        id: 'aq-8',
+        title: '情境題 8（進階）：三種水果平均分裝',
+        text: '攤位有 24 個蘋果、36 個橙和 48 隻香蕉，想把它們平均分裝到若干個水果籃內，每籃的三種水果數量相同且沒有剩餘。最多可以分成多少籃？',
+        correct: 'hcf',
+        explain: '將三種水果「平均分裝、沒有剩餘」是因數，問「最多可以分成多少籃」，所以是三個數的「最大公因數 (H.C.F.)」！'
+      }
+    ];
+
+    // Application State
+    const state = {
+      activeBoothIndex: 0,
+      boothProgress: {
+        'booth-1': { conceptSolved: false, step2Solved: false, selectedChips: [] },
+        'booth-2': { conceptSolved: false, step2Solved: false, step3Solved: false, val2: '', val3A: '', val3B: '' },
+        'booth-3': { conceptSolved: false, step2Solved: false, selectedChips: [] },
+        'booth-4': { conceptSolved: false, step2Solved: false, step3Solved: false, val2: '', val3H: '10', val3M: '' },
+        'booth-5': { conceptSolved: false, step2Solved: false, step3Solved: false, val2: '', val3: '' }
+      },
+      arenaSolved: {} // { 'aq-1': true/false }
+    };
+
+    // Compute Total Earned Stars
+    function computeTotalStars() {
+      let stars = 0;
+      // Booth 1: concept (1) + chips (2) = 3
+      if (state.boothProgress['booth-1'].conceptSolved) stars += 1;
+      if (state.boothProgress['booth-1'].step2Solved) stars += 2;
+      // Booth 2: concept (1) + step2 (1) + step3 (1) = 3
+      if (state.boothProgress['booth-2'].conceptSolved) stars += 1;
+      if (state.boothProgress['booth-2'].step2Solved) stars += 1;
+      if (state.boothProgress['booth-2'].step3Solved) stars += 1;
+      // Booth 3: concept (1) + chips (2) = 3
+      if (state.boothProgress['booth-3'].conceptSolved) stars += 1;
+      if (state.boothProgress['booth-3'].step2Solved) stars += 2;
+      // Booth 4: concept (1) + step2 (1) + step3 (1) = 3
+      if (state.boothProgress['booth-4'].conceptSolved) stars += 1;
+      if (state.boothProgress['booth-4'].step2Solved) stars += 1;
+      if (state.boothProgress['booth-4'].step3Solved) stars += 1;
+      // Booth 5: concept (1) + step2 (1) + step3 (1) = 3
+      if (state.boothProgress['booth-5']?.conceptSolved) stars += 1;
+      if (state.boothProgress['booth-5']?.step2Solved) stars += 1;
+      if (state.boothProgress['booth-5']?.step3Solved) stars += 1;
+
+      // Arena stars
+      Object.values(state.arenaSolved).forEach(solved => {
+        if (solved) stars += 1;
+      });
+      return stars;
+    }
+
+    function getBoothStarsCount(boothId) {
+      const p = state.boothProgress[boothId];
+      let s = 0;
+      if (p.conceptSolved) s += 1;
+      if (boothId === 'booth-1' || boothId === 'booth-3') {
+        if (p.step2Solved) s += 2;
+      } else {
+        if (p.step2Solved) s += 1;
+        if (p.step3Solved) s += 1;
+      }
+      return s;
+    }
+
+    function updateStarHeader(animate = false) {
+      const total = computeTotalStars();
+      const el = document.getElementById('totalStarsText');
+      const wallet = document.getElementById('starWallet');
+      el.textContent = total;
+      if (animate) {
+        wallet.classList.remove('pulse');
+        void wallet.offsetWidth;
+        wallet.classList.add('pulse');
+      }
+    }
+
+    // Render Left Booth List
+    function renderBoothList() {
+      const listEl = document.getElementById('boothList');
+      listEl.innerHTML = BOOTHS.map((b, idx) => {
+        const earned = getBoothStarsCount(b.id);
+        const starIcons = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
+        const isActive = idx === state.activeBoothIndex;
+        return `
+          <button type="button" class="booth-item ${isActive ? 'active' : ''}" data-index="${idx}" role="tab" aria-selected="${isActive}">
+            <div class="booth-emoji" aria-hidden="true">${b.emoji}</div>
+            <div class="booth-info">
+              <span class="booth-tag">嘉年華任務 ${idx + 1}</span>
+              <div class="booth-name">${b.name}</div>
+              <div class="booth-stars" aria-label="已獲 ${earned} 顆星，共 3 顆星">${starIcons}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.booth-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeBoothIndex = parseInt(btn.getAttribute('data-index'), 10);
+          renderBoothList();
+          renderActiveBooth();
+        });
+      });
+    }
+
+    // Render Right Booth Stage
+    function renderActiveBooth() {
+      const booth = BOOTHS[state.activeBoothIndex];
+      const prog = state.boothProgress[booth.id];
+      const stageEl = document.getElementById('boothStage');
+
+      // Step 1: Concept Identification Choices
+      const conceptChoicesHtml = CONCEPTS.map(c => {
+        let btnClass = 'choice-btn';
+        if (prog.conceptSolved && c.id === booth.correctConcept) {
+          btnClass += ' correct';
+        }
+        return `
+          <button type="button" class="${btnClass}" data-concept="${c.id}" ${prog.conceptSolved ? 'disabled' : ''}>
+            <span class="choice-main">${c.label}</span>
+            <span class="choice-desc">${c.desc}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Step 2 & 3 HTML depending on booth type
+      let calcHtml = '';
+      if (booth.calcType === 'chips') {
+        const chipsHtml = booth.chipOptions.map(num => {
+          const isSelected = prog.selectedChips.includes(num);
+          return `
+            <button type="button" class="num-chip ${isSelected ? 'selected' : ''}" data-num="${num}" ${prog.step2Solved ? 'disabled' : ''}>
+              ${num}
+            </button>
+          `;
+        }).join('');
+
+        calcHtml = `
+          <div class="step-card ${prog.conceptSolved ? '' : 'locked'}" id="step2Card">
+            <div class="step-header">
+              <h3 class="step-title">
+                <span class="step-badge">第 2 關</span> 解難計算關
+              </h3>
+              <span class="step-reward">${prog.step2Solved ? '已獲 ⭐⭐' : '答對可獲 ⭐⭐'}</span>
+            </div>
+            <p style="margin:0 0 8px; font-size:15px; font-weight:600;">${booth.calcPrompt}</p>
+            <div class="chip-grid" id="chipGrid">
+              ${chipsHtml}
+            </div>
+            <div style="margin-top:12px;">
+              <button type="button" class="btn btn-primary" id="checkChipsBtn" ${prog.step2Solved ? 'disabled' : ''}>
+                ${prog.step2Solved ? '✅ 已完成解題' : '提交答案換星星 ⭐'}
+              </button>
+            </div>
+            <div class="feedback-box ${prog.step2Solved ? 'show success' : ''}" id="calcFeedback">
+              ${prog.step2Solved ? booth.calcSuccessMsg : ''}
+            </div>
+          </div>
+        `;
+      } else if (booth.calcType === 'two-step-hcf') {
+        calcHtml = `
+          <div class="step-card ${prog.conceptSolved ? '' : 'locked'}">
+            <div class="step-header">
+              <h3 class="step-title">
+                <span class="step-badge">第 2 關</span> 解難計算關（一）：求最多袋數
+              </h3>
+              <span class="step-reward">${prog.step2Solved ? '已獲 ⭐' : '答對可獲 ⭐'}</span>
+            </div>
+            <p style="margin:0; font-size:15px; font-weight:600;">${booth.step2Prompt}</p>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="step2Input">最多可分裝成：</label>
+                <input type="number" id="step2Input" class="num-input" value="${prog.val2}" ${prog.step2Solved ? 'disabled' : ''} placeholder="?">
+                <span>${booth.step2Unit}</span>
+              </div>
+              <button type="button" class="btn btn-primary" id="checkStep2Btn" ${prog.step2Solved ? 'disabled' : ''}>
+                ${prog.step2Solved ? '✅ 已答對' : '核對袋數 ⭐'}
+              </button>
+            </div>
+            <div class="feedback-box ${prog.step2Solved ? 'show success' : ''}" id="step2Feedback">
+              ${prog.step2Solved ? booth.calcSuccessMsg2 : ''}
+            </div>
+          </div>
+
+          <div class="step-card ${prog.step2Solved ? '' : 'locked'}">
+            <div class="step-header">
+              <h3 class="step-title">
+                <span class="step-badge">第 3 關</span> 解難計算關（二）：求每袋禮物數量
+              </h3>
+              <span class="step-reward">${prog.step3Solved ? '已獲 ⭐' : '答對可獲 ⭐'}</span>
+            </div>
+            <p style="margin:0; font-size:15px; font-weight:600;">${booth.step3Prompt}</p>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="step3InputA">每袋有波棒糖：</label>
+                <input type="number" id="step3InputA" class="num-input" value="${prog.val3A}" ${prog.step3Solved ? 'disabled' : ''} placeholder="?">
+                <span>支</span>
+              </div>
+              <div class="field-group">
+                <label for="step3InputB">每袋有貼紙：</label>
+                <input type="number" id="step3InputB" class="num-input" value="${prog.val3B}" ${prog.step3Solved ? 'disabled' : ''} placeholder="?">
+                <span>包</span>
+              </div>
+              <button type="button" class="btn btn-primary" id="checkStep3HcfBtn" ${prog.step3Solved ? 'disabled' : ''}>
+                ${prog.step3Solved ? '✅ 已答對' : '核對每袋數量 ⭐'}
+              </button>
+            </div>
+            <div class="feedback-box ${prog.step3Solved ? 'show success' : ''}" id="step3Feedback">
+              ${prog.step3Solved ? booth.calcSuccessMsg3 : ''}
+            </div>
+          </div>
+        `;
+      } else if (booth.calcType === 'two-step-lcm') {
+        calcHtml = `
+          <div class="step-card ${prog.conceptSolved ? '' : 'locked'}">
+            <div class="step-header">
+              <h3 class="step-title">
+                <span class="step-badge">第 2 關</span> 解難計算關（一）：求最快相隔分鐘
+              </h3>
+              <span class="step-reward">${prog.step2Solved ? '已獲 ⭐' : '答對可獲 ⭐'}</span>
+            </div>
+            <p style="margin:0; font-size:15px; font-weight:600;">${booth.step2Prompt}</p>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="step2Input">最快要隔：</label>
+                <input type="number" id="step2Input" class="num-input" value="${prog.val2}" ${prog.step2Solved ? 'disabled' : ''} placeholder="?">
+                <span>${booth.step2Unit}</span>
+              </div>
+              <button type="button" class="btn btn-primary" id="checkStep2Btn" ${prog.step2Solved ? 'disabled' : ''}>
+                ${prog.step2Solved ? '✅ 已答對' : '核對分鐘 ⭐'}
+              </button>
+            </div>
+            <div class="feedback-box ${prog.step2Solved ? 'show success' : ''}" id="step2Feedback">
+              ${prog.step2Solved ? booth.calcSuccessMsg2 : ''}
+            </div>
+          </div>
+
+          <div class="step-card ${prog.step2Solved ? '' : 'locked'}">
+            <div class="step-header">
+              <h3 class="step-title">
+                <span class="step-badge">第 3 關</span> 解難計算關（二）：推算下次開出時間
+              </h3>
+              <span class="step-reward">${prog.step3Solved ? '已獲 ⭐' : '答對可獲 ⭐'}</span>
+            </div>
+            <p style="margin:0; font-size:15px; font-weight:600;">${booth.step3Prompt}</p>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="step3Hour">上午</label>
+                <input type="number" id="step3Hour" class="num-input" value="${prog.val3H}" ${prog.step3Solved ? 'disabled' : ''} placeholder="10">
+                <span>時</span>
+                <input type="number" id="step3Min" class="num-input" value="${prog.val3M}" ${prog.step3Solved ? 'disabled' : ''} placeholder="??">
+                <span>分</span>
+              </div>
+            <div class="feedback-box ${prog.step3Solved ? 'show success' : ''}" id="step3Feedback">
+              ${prog.step3Solved ? booth.calcSuccessMsg3 : ''}
+            </div>
+          </div>
+        `;
+      } else if (booth.calcType === 'three-num-advanced') {
+        calcHtml = `
+          <div class="step-card ${prog.conceptSolved ? '' : 'locked'}">
+            <div class="step-header">
+              <h3 class="step-title">
+                <span class="step-badge">第 2 關</span> 三個數 H.C.F. 挑戰：求最多福袋數
+              </h3>
+              <span class="step-reward">${prog.step2Solved ? '已獲 ⭐' : '答對可獲 ⭐'}</span>
+            </div>
+            <p style="margin:0; font-size:15px; font-weight:600;">${booth.step2Prompt}</p>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="step2Input">最多可分裝成：</label>
+                <input type="number" id="step2Input" class="num-input" value="${prog.val2}" ${prog.step2Solved ? 'disabled' : ''} placeholder="?">
+                <span>${booth.step2Unit}</span>
+              </div>
+              <button type="button" class="btn btn-primary" id="checkStep2Btn" ${prog.step2Solved ? 'disabled' : ''}>
+                ${prog.step2Solved ? '✅ 已答對' : '核對袋數 ⭐'}
+              </button>
+            </div>
+            <div class="feedback-box ${prog.step2Solved ? 'show success' : ''}" id="step2Feedback">
+              ${prog.step2Solved ? booth.calcSuccessMsg2 : ''}
+            </div>
+          </div>
+
+          <div class="step-card ${prog.step2Solved ? '' : 'locked'}">
+            <div class="step-header">
+              <h3 class="step-title">
+                <span class="step-badge">第 3 關</span> 三個數 L.C.M. 挑戰：求最快同時閃亮秒數
+              </h3>
+              <span class="step-reward">${prog.step3Solved ? '已獲 ⭐' : '答對可獲 ⭐'}</span>
+            </div>
+            <p style="margin:0; font-size:15px; font-weight:600;">${booth.step3Prompt}</p>
+            <div class="input-row">
+              <div class="field-group">
+                <label for="step3InputThree">最快要隔：</label>
+                <input type="number" id="step3InputThree" class="num-input" value="${prog.val3}" ${prog.step3Solved ? 'disabled' : ''} placeholder="?">
+                <span>${booth.step3Unit}</span>
+              </div>
+              <button type="button" class="btn btn-primary" id="checkStep3ThreeBtn" ${prog.step3Solved ? 'disabled' : ''}>
+                ${prog.step3Solved ? '✅ 已答對' : '核對秒數 ⭐'}
+              </button>
+            </div>
+            <div class="feedback-box ${prog.step3Solved ? 'show success' : ''}" id="step3Feedback">
+              ${prog.step3Solved ? booth.calcSuccessMsg3 : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      // Next Booth Navigation Button if completed
+      const boothStars = getBoothStarsCount(booth.id);
+      const nextIndex = (state.activeBoothIndex + 1) % BOOTHS.length;
+      const nextBoothFooter = boothStars === 3 ? `
+        <div style="margin-top: 20px; padding: 14px 18px; background: var(--gold-soft); border: 2px solid #fcd34d; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+          <span style="font-weight: 800; color: #92400e;">🌟 恭喜完成本攤位所有挑戰，儲齊 3 顆星！</span>
+          <button type="button" class="btn btn-primary" id="goNextBoothBtn">前往下一個攤位 ➡️</button>
+        </div>
+      ` : '';
+
+      stageEl.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <div class="stage-emoji" aria-hidden="true">${booth.emoji}</div>
+            <div>
+              <h2 class="stage-title">${booth.name}</h2>
+              <p class="stage-sub">${booth.subtitle}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-box">
+          ${booth.storyHtml}
+        </div>
+
+        <!-- Step 1: Autonomous Concept Identification -->
+        <div class="step-card">
+          <div class="step-header">
+            <h3 class="step-title">
+              <span class="step-badge">第 1 關</span> 概念辨識關：請先自己判斷這題應用哪種概念？
+            </h3>
+            <span class="step-reward">${prog.conceptSolved ? '已獲 ⭐' : '答對可獲 ⭐'}</span>
+          </div>
+          <p style="margin:0; font-size:14px; color:var(--muted);">
+            請根據題目中的「平分/剛好分完」或「每隔幾秒/同時出現」以及是否問「最多/最快」，選出正確的數學概念以解鎖計算關：
+          </p>
+          <div class="concept-choices" id="conceptChoices">
+            ${conceptChoicesHtml}
+          </div>
+          <div class="feedback-box ${prog.conceptSolved ? 'show success' : ''}" id="conceptFeedback">
+            ${prog.conceptSolved ? '⭐ ' + booth.conceptExplain : ''}
+          </div>
+        </div>
+
+        ${calcHtml}
+        ${nextBoothFooter}
+      `;
+
+      // Bind Step 1 Concept Click Events
+      stageEl.querySelectorAll('#conceptChoices .choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (prog.conceptSolved) return;
+          const chosen = btn.getAttribute('data-concept');
+          const fb = document.getElementById('conceptFeedback');
+          stageEl.querySelectorAll('#conceptChoices .choice-btn').forEach(b => b.classList.remove('wrong'));
+
+          if (chosen === booth.correctConcept) {
+            prog.conceptSolved = true;
+            updateStarHeader(true);
+            renderBoothList();
+            renderActiveBooth();
+          } else {
+            btn.classList.add('wrong');
+            fb.className = 'feedback-box show error';
+            fb.textContent = '💡 ' + booth.conceptHint;
+          }
+        });
+      });
+
+      // Bind Step 2 Chips Events
+      if (booth.calcType === 'chips') {
+        stageEl.querySelectorAll('#chipGrid .num-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            if (prog.step2Solved) return;
+            const num = parseInt(chip.getAttribute('data-num'), 10);
+            const idx = prog.selectedChips.indexOf(num);
+            if (idx >= 0) {
+              prog.selectedChips.splice(idx, 1);
+            } else {
+              prog.selectedChips.push(num);
+            }
+            renderActiveBooth();
+          });
+        });
+
+        const checkChipsBtn = document.getElementById('checkChipsBtn');
+        if (checkChipsBtn) {
+          checkChipsBtn.addEventListener('click', () => {
+            const sortedUser = [...prog.selectedChips].sort((a, b) => a - b);
+            const sortedCorrect = [...booth.correctChips].sort((a, b) => a - b);
+            const isMatch = sortedUser.length === sortedCorrect.length &&
+              sortedUser.every((val, i) => val === sortedCorrect[i]);
+
+            const fb = document.getElementById('calcFeedback');
+            if (isMatch) {
+              prog.step2Solved = true;
+              updateStarHeader(true);
+              renderBoothList();
+              renderActiveBooth();
+            } else {
+              fb.className = 'feedback-box show error';
+              fb.textContent = '💡 ' + booth.calcErrorMsg;
+            }
+          });
+        }
+      }
+
+      // Bind Step 2 & 3 Input Events for Booth 2 (H.C.F.)
+      if (booth.calcType === 'two-step-hcf') {
+        const check2Btn = document.getElementById('checkStep2Btn');
+        if (check2Btn) {
+          check2Btn.addEventListener('click', () => {
+            const val = parseInt(document.getElementById('step2Input').value, 10);
+            prog.val2 = isNaN(val) ? '' : String(val);
+            const fb = document.getElementById('step2Feedback');
+            if (val === booth.step2Answer) {
+              prog.step2Solved = true;
+              updateStarHeader(true);
+              renderBoothList();
+              renderActiveBooth();
+            } else {
+              fb.className = 'feedback-box show error';
+              if (val > 18) {
+                fb.textContent = '💡 合理性自檢提醒：因數的答案必定「小於或等於」原本題目的數值（18 和 27）！請找出 18 和 27 的最大公因數。';
+              } else {
+                fb.textContent = '💡 再算一算：哪一個最大的數可以同時整除 18 和 27？（提示：試試 9 的乘法表）';
+              }
+            }
+          });
+        }
+
+        const check3Btn = document.getElementById('checkStep3HcfBtn');
+        if (check3Btn) {
+          check3Btn.addEventListener('click', () => {
+            const valA = parseInt(document.getElementById('step3InputA').value, 10);
+            const valB = parseInt(document.getElementById('step3InputB').value, 10);
+            prog.val3A = isNaN(valA) ? '' : String(valA);
+            prog.val3B = isNaN(valB) ? '' : String(valB);
+            const fb = document.getElementById('step3Feedback');
+            if (valA === booth.step3AnswerA && valB === booth.step3AnswerB) {
+              prog.step3Solved = true;
+              updateStarHeader(true);
+              renderBoothList();
+              renderActiveBooth();
+            } else {
+              fb.className = 'feedback-box show error';
+              fb.textContent = '💡 請檢查：把 18 支波棒糖平分入 9 個福袋（18 ÷ 9），以及把 27 包貼紙平分入 9 個福袋（27 ÷ 9），每袋各有幾件？';
+            }
+          });
+        }
+      }
+
+      // Bind Step 2 & 3 Input Events for Booth 4 (L.C.M.)
+      if (booth.calcType === 'two-step-lcm') {
+        const check2Btn = document.getElementById('checkStep2Btn');
+        if (check2Btn) {
+          check2Btn.addEventListener('click', () => {
+            const val = parseInt(document.getElementById('step2Input').value, 10);
+            prog.val2 = isNaN(val) ? '' : String(val);
+            const fb = document.getElementById('step2Feedback');
+            if (val === booth.step2Answer) {
+              prog.step2Solved = true;
+              updateStarHeader(true);
+              renderBoothList();
+              renderActiveBooth();
+            } else {
+              fb.className = 'feedback-box show error';
+              if (val < 12) {
+                fb.textContent = '💡 合理性自檢提醒：倍數的答案必定「大於或等於」原本題目的數值（8 和 12）！不要誤求了公因數喔！';
+              } else {
+                fb.textContent = '💡 請找出 8（8, 16, 24...）和 12（12, 24, 36...）最小的共同倍數！';
+              }
+            }
+          });
+        }
+
+        const check3Btn = document.getElementById('checkStep3LcmBtn');
+        if (check3Btn) {
+          check3Btn.addEventListener('click', () => {
+            const valH = parseInt(document.getElementById('step3Hour').value, 10);
+            const valM = parseInt(document.getElementById('step3Min').value, 10);
+            prog.val3H = isNaN(valH) ? '' : String(valH);
+            prog.val3M = isNaN(valM) ? '' : String(valM);
+            const fb = document.getElementById('step3Feedback');
+            if (valH === booth.step3Hour && valM === booth.step3Min) {
+              prog.step3Solved = true;
+              updateStarHeader(true);
+              renderBoothList();
+              renderActiveBooth();
+            } else {
+              fb.className = 'feedback-box show error';
+              fb.textContent = '💡 兩列小火車在上午 10 時 00 分同時開出，隔 24 分鐘後，時間是上午幾時幾分？';
+            }
+          });
+        }
+      }
+
+      if (booth.calcType === 'three-num-advanced') {
+        const check2Btn = document.getElementById('checkStep2Btn');
+        if (check2Btn) {
+          check2Btn.addEventListener('click', () => {
+            const val = parseInt(document.getElementById('step2Input').value, 10);
+            prog.val2 = isNaN(val) ? '' : String(val);
+            const fb = document.getElementById('step2Feedback');
+            if (val === booth.step2Answer) {
+              prog.step2Solved = true;
+              updateStarHeader(true);
+              renderBoothList();
+              renderActiveBooth();
+            } else {
+              fb.className = 'feedback-box show error';
+              fb.textContent = '💡 提示：找出能同時整除 12、18 和 30 的最大公因數 (H.C.F.)！';
+            }
+          });
+        }
+
+        const check3Btn = document.getElementById('checkStep3ThreeBtn');
+        if (check3Btn) {
+          check3Btn.addEventListener('click', () => {
+            const val = parseInt(document.getElementById('step3InputThree').value, 10);
+            prog.val3 = isNaN(val) ? '' : String(val);
+            const fb = document.getElementById('step3Feedback');
+            if (val === booth.step3Answer) {
+              prog.step3Solved = true;
+              updateStarHeader(true);
+              renderBoothList();
+              renderActiveBooth();
+            } else {
+              fb.className = 'feedback-box show error';
+              fb.textContent = '💡 提示：找出 4、6 和 8 的最小公倍數 (L.C.M.)！4(4,8,12,16,20,24...), 6(6,12,18,24...), 8(8,16,24...)';
+            }
+          });
+        }
+      }
+
+      const goNextBtn = document.getElementById('goNextBoothBtn');
+      if (goNextBtn) {
+        goNextBtn.addEventListener('click', () => {
+          state.activeBoothIndex = nextIndex;
+          renderBoothList();
+          renderActiveBooth();
+        });
+      }
+    }
+
+    // Render Tab 2: Concept Judgment Arena
+    function renderArena() {
+      const grid = document.getElementById('arenaGrid');
+      grid.innerHTML = ARENA_QUESTIONS.map((q) => {
+        const isSolved = !!state.arenaSolved[q.id];
+        const optsHtml = CONCEPTS.map(c => {
+          let cls = 'q-opt-btn';
+          if (isSolved && c.id === q.correct) cls += ' correct';
+          return `
+            <button type="button" class="${cls}" data-qid="${q.id}" data-cid="${c.id}" ${isSolved ? 'disabled' : ''}>
+              ${c.label.split(' ')[0]}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="q-card ${isSolved ? 'solved' : ''}" id="card-${q.id}">
+            <div>
+              <div class="q-top">
+                <span class="q-num">${q.title}</span>
+                <span style="font-size:13px; font-weight:700; color:#b45309;">${isSolved ? '已獲 ⭐' : '答對 +⭐'}</span>
+              </div>
+              <p class="q-text">${q.text}</p>
+            </div>
+            <div>
+              <div class="q-options">
+                ${optsHtml}
+              </div>
+              <div class="feedback-box ${isSolved ? 'show success' : ''}" id="fb-${q.id}">
+                ${isSolved ? '⭐ ' + q.explain : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.q-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-qid');
+          const cid = btn.getAttribute('data-cid');
+          const qObj = ARENA_QUESTIONS.find(item => item.id === qid);
+          if (!qObj || state.arenaSolved[qid]) return;
+
+          const card = document.getElementById(`card-${qid}`);
+          const fb = document.getElementById(`fb-${qid}`);
+          card.querySelectorAll('.q-opt-btn').forEach(b => b.classList.remove('wrong'));
+
+          if (cid === qObj.correct) {
+            state.arenaSolved[qid] = true;
+            updateStarHeader(true);
+            renderArena();
+          } else {
+            btn.classList.add('wrong');
+            fb.className = 'feedback-box show error';
+            fb.textContent = '💡 先看看題目是「平分切割（因數）」還是「重複累積（倍數）」，再看問「所有可能」還是「最多/最快/最少」！';
+          }
+        });
+      });
+    }
+
+    // Navigation Tabs Handler
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(`panel-${target}`).classList.add('active');
+      });
+    });
+
+    // Toggle Concept Helper Banner
+    document.getElementById('toggleConceptHelper').addEventListener('click', () => {
+      const grid = document.getElementById('conceptGrid');
+      const btn = document.getElementById('conceptToggleBtn');
+      const isHidden = grid.classList.toggle('hidden');
+      btn.textContent = isHidden ? '展開錦囊 ▼' : '收起錦囊 ▲';
+    });
+
+    // Reset Arena Button
+    document.getElementById('resetArenaBtn').addEventListener('click', () => {
+      state.arenaSolved = {};
+      updateStarHeader(false);
+      renderArena();
+    });
+
+    // Initial Render
+    renderBoothList();
+    renderActiveBooth();
+    renderArena();
+    updateStarHeader(false);
+  </script>
+</body>
+</html>
